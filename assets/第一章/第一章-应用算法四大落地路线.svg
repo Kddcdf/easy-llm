@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="976" height="396" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">应用算法岗四大核心技术路线：把通用大模型改造成企业生产力</text>
+  <text x="490" y="55" text-anchor="middle" font-size="12" fill="#475569">选型原则：能靠写清楚提示词和查参考资料（RAG）解决的问题，优先不动模型参数；需要联网查库执行动作上 Agent；最后才动微调与蒸馏</text>
+
+  <!-- 顶部成本梯度条 -->
+  <rect x="24" y="70" width="932" height="30" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="38" y="89" font-size="11.2" font-weight="bold" fill="#15803D">◀ 上手最快 · 不用训练显卡 · 资料随时改随时生效</text>
+  <text x="942" y="89" text-anchor="end" font-size="11.2" font-weight="bold" fill="#BE123C">改动模型内部参数 · 定制专属风格或压缩成小模型省钱 ▶</text>
+
+  <!-- 路线 1 -->
+  <rect x="24" y="114" width="218" height="218" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="24" y="114" width="218" height="36" rx="10" fill="#2563EB"/>
+  <text x="133" y="137" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">① 提示词工程</text>
+  <text x="133" y="168" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">好比：把考卷要求写具体</text>
+  <line x1="38" y1="179" x2="228" y2="179" stroke="#E2E8F0"/>
+  <text x="36" y="201" font-size="11" fill="#334155">• 设定身份、规则与输出格式</text>
+  <text x="36" y="222" font-size="11" fill="#334155">• 给 2~3 个输入输出参考例子</text>
+  <rect x="36" y="242" width="194" height="76" rx="6" fill="#EFF6FF"/>
+  <text x="133" y="262" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1D4ED8">什么时候不够用？</text>
+  <text x="133" y="281" text-anchor="middle" font-size="10.5" fill="#334155">公司有几千份内部合同规章，</text>
+  <text x="133" y="298" text-anchor="middle" font-size="10.5" fill="#334155">提示词输入框根本塞不下。</text>
+
+  <line x1="244" y1="223" x2="257" y2="223" stroke="#334155" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+  <!-- 路线 2 -->
+  <rect x="260" y="114" width="220" height="218" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="260" y="114" width="220" height="36" rx="10" fill="#0F766E"/>
+  <text x="370" y="137" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">② 检索增强（RAG）</text>
+  <text x="370" y="168" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">好比：带内部资料开卷考试</text>
+  <line x1="274" y1="179" x2="466" y2="179" stroke="#E2E8F0"/>
+  <text x="272" y="201" font-size="11" fill="#334155">• 先去知识库搜出最相关的几段</text>
+  <text x="272" y="222" font-size="11" fill="#334155">• 连同问题喂给模型照着资料答</text>
+  <rect x="272" y="242" width="196" height="76" rx="6" fill="#F0FDFA"/>
+  <text x="370" y="262" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#0F766E">什么时候不够用？</text>
+  <text x="370" y="281" text-anchor="middle" font-size="10.5" fill="#334155">不仅要查静态文档，还要查实时</text>
+  <text x="370" y="298" text-anchor="middle" font-size="10.5" fill="#334155">数据库、算报表、调接口办业务。</text>
+
+  <line x1="482" y1="223" x2="495" y2="223" stroke="#334155" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+  <!-- 路线 3 -->
+  <rect x="498" y="114" width="220" height="218" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="498" y="114" width="220" height="36" rx="10" fill="#B45309"/>
+  <text x="608" y="137" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">③ 智能体（Agent）</text>
+  <text x="608" y="168" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B45309">好比：配上手脚工具去干活</text>
+  <line x1="512" y1="179" x2="704" y2="179" stroke="#E2E8F0"/>
+  <text x="510" y="201" font-size="11" fill="#334155">• 拆解步骤：思考→调工具→看结果</text>
+  <text x="510" y="222" font-size="11" fill="#334155">• 可联网搜索、跑代码、调系统接口</text>
+  <rect x="510" y="242" width="196" height="76" rx="6" fill="#FFFBEB"/>
+  <text x="608" y="262" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#B45309">什么时候不够用？</text>
+  <text x="608" y="281" text-anchor="middle" font-size="10.5" fill="#334155">模型总学不会某种专业审单腔调，</text>
+  <text x="608" y="298" text-anchor="middle" font-size="10.5" fill="#334155">或每天几百万次调用大模型太贵。</text>
+
+  <line x1="720" y1="223" x2="733" y2="223" stroke="#334155" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+  <!-- 路线 4 -->
+  <rect x="736" y="114" width="220" height="218" rx="10" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5"/>
+  <rect x="736" y="114" width="220" height="36" rx="10" fill="#BE123C"/>
+  <text x="846" y="137" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">④ 微调与模型蒸馏</text>
+  <text x="846" y="168" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#BE123C">好比：岗前特训与名师带徒</text>
+  <line x1="750" y1="179" x2="942" y2="179" stroke="#E2E8F0"/>
+  <text x="748" y="201" font-size="11" fill="#334155">• LoRA 微调：刻入专属推理格式</text>
+  <text x="748" y="222" font-size="11" fill="#334155">• 蒸馏：大模型造数据训小模型</text>
+  <rect x="748" y="242" width="196" height="76" rx="6" fill="#FFF1F2"/>
+  <text x="846" y="262" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#BE123C">真实企业常见组合：</text>
+  <text x="846" y="281" text-anchor="middle" font-size="10.5" fill="#334155">四者经常组合使用——比如用微调</text>
+  <text x="846" y="298" text-anchor="middle" font-size="10.5" fill="#334155">后的小模型外挂 RAG 实时查知识。</text>
+
+  <!-- 底部全书章节映射条 -->
+  <rect x="24" y="344" width="932" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="490" y="369" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E293B">对应本书章节：底层原理（第 01~05 章） · 微调与加速（第 06~09 章） · 工业级 RAG（第 10~14 章） · 智能体与蒸馏（第 15~17 章）</text>
+</svg>

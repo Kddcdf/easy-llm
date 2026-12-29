@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 465" width="980" height="465" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="976" height="461" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">大模型四步成长史：同一个问题“感冒发烧 38.5 度怎么办？”在各阶段的表现</text>
+  <text x="490" y="55" text-anchor="middle" font-size="12" fill="#475569">不要死记阶段名词——看懂每个阶段“喂了什么数据、改掉了上一阶段的什么毛病”，整条训练进化线就彻底通了</text>
+
+  <!-- 阶段 1 -->
+  <rect x="22" y="76" width="220" height="368" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="22" y="76" width="220" height="42" rx="10" fill="#2563EB"/>
+  <text x="132" y="96" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">① 预训练</text>
+  <text x="132" y="112" text-anchor="middle" font-size="10.5" fill="#DBEAFE">产出：基座模型（Base）</text>
+
+  <text x="34" y="140" font-size="11.5" font-weight="bold" fill="#1E3A8A">【喂什么学】</text>
+  <text x="34" y="159" font-size="11" fill="#334155">几万亿字网页、书籍、代码，</text>
+  <text x="34" y="176" font-size="11" fill="#334155">纯粹练习“顺着原文往下接龙”。</text>
+
+  <text x="34" y="204" font-size="11.5" font-weight="bold" fill="#1E3A8A">【面对提问的真实反应】</text>
+  <rect x="34" y="213" width="196" height="86" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="44" y="233" font-size="10.8" fill="#1E293B">“请问咳嗽流鼻涕怎么办？</text>
+  <text x="44" y="251" font-size="10.8" fill="#1E293B">A. 多喝热水  B. 吃抗生素</text>
+  <text x="44" y="269" font-size="10.8" fill="#1E293B">（摘自 2022 临床练习题）”</text>
+  <text x="44" y="289" font-size="10.5" font-weight="bold" fill="#1D4ED8">→ 把你的问题当成试卷接着编题</text>
+
+  <rect x="34" y="314" width="196" height="116" rx="6" fill="#FFF1F2" stroke="#FECDD3"/>
+  <text x="132" y="335" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#BE123C">学到了什么 &amp; 缺什么</text>
+  <text x="44" y="355" font-size="10.8" fill="#334155">✓ 肚子里装满了世界知识与语法</text>
+  <text x="44" y="375" font-size="10.8" fill="#881337">✗ 只会顺着惯性续写，根本不知</text>
+  <text x="44" y="392" font-size="10.8" fill="#881337">  道人类是在向它提问求助，无</text>
+  <text x="44" y="409" font-size="10.8" fill="#881337">  法直接拿来做对话产品。</text>
+
+  <line x1="244" y1="258" x2="258" y2="258" stroke="#334155" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+  <!-- 阶段 2 -->
+  <rect x="261" y="76" width="220" height="368" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="261" y="76" width="220" height="42" rx="10" fill="#0F766E"/>
+  <text x="371" y="96" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">② 指令微调（SFT）</text>
+  <text x="371" y="112" text-anchor="middle" font-size="10.5" fill="#CCFBF1">产出：初步问答模型</text>
+
+  <text x="273" y="140" font-size="11.5" font-weight="bold" fill="#0F766E">【喂什么学】</text>
+  <text x="273" y="159" font-size="11" fill="#334155">几万至几十万道人工写好的</text>
+  <text x="273" y="176" font-size="11" fill="#334155">“用户提问 → 标准回答”示范对。</text>
+
+  <text x="273" y="204" font-size="11.5" font-weight="bold" fill="#0F766E">【面对提问的真实反应】</text>
+  <rect x="273" y="213" width="196" height="86" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="283" y="233" font-size="10.8" fill="#1E293B">“发烧 38.5 度建议多喝温水</text>
+  <text x="283" y="251" font-size="10.8" fill="#1E293B">补充水分，并可服用退烧药进</text>
+  <text x="283" y="269" font-size="10.8" fill="#1E293B">行降温处理。”</text>
+  <text x="283" y="289" font-size="10.5" font-weight="bold" fill="#0F766E">→ 终于学会按助手角色回答问题</text>
+
+  <rect x="273" y="314" width="196" height="116" rx="6" fill="#FFF1F2" stroke="#FECDD3"/>
+  <text x="371" y="335" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#BE123C">学到了什么 &amp; 缺什么</text>
+  <text x="283" y="355" font-size="10.8" fill="#334155">✓ 听懂提问格式与指定输出结构</text>
+  <text x="283" y="375" font-size="10.8" fill="#881337">✗ 死板模仿标准答案腔调，遇到</text>
+  <text x="283" y="392" font-size="10.8" fill="#881337">  不知道的知识也一本正经瞎编</text>
+  <text x="283" y="409" font-size="10.8" fill="#881337">  （产生幻觉），不会拒绝危险问题。</text>
+
+  <line x1="483" y1="258" x2="497" y2="258" stroke="#334155" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+  <!-- 阶段 3 -->
+  <rect x="500" y="76" width="220" height="368" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="500" y="76" width="220" height="42" rx="10" fill="#B45309"/>
+  <text x="610" y="96" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">③ 人类偏好对齐</text>
+  <text x="610" y="112" text-anchor="middle" font-size="10.5" fill="#FEF3C7">产出：主力对话模型（Instruct）</text>
+
+  <text x="512" y="140" font-size="11.5" font-weight="bold" fill="#B45309">【喂什么学】</text>
+  <text x="512" y="159" font-size="11" fill="#334155">同一个问题下的“好回答 vs 差回</text>
+  <text x="512" y="176" font-size="11" fill="#334155">答”对比数据，奖励好、惩罚差。</text>
+
+  <text x="512" y="204" font-size="11.5" font-weight="bold" fill="#B45309">【面对提问的真实反应】</text>
+  <rect x="512" y="213" width="196" height="86" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="522" y="233" font-size="10.8" fill="#1E293B">“1. 居家可物理降温或按说明</text>
+  <text x="522" y="251" font-size="10.8" fill="#1E293B">服布洛芬；2. 若高烧超3天或</text>
+  <text x="522" y="269" font-size="10.8" fill="#1E293B">伴胸闷请立即线下就医。”</text>
+  <text x="522" y="289" font-size="10.5" font-weight="bold" fill="#B45309">→ 条理清晰、诚实谨慎、守边界</text>
+
+  <rect x="512" y="314" width="196" height="116" rx="6" fill="#FFF1F2" stroke="#FECDD3"/>
+  <text x="610" y="335" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#BE123C">学到了什么 &amp; 缺什么</text>
+  <text x="522" y="355" font-size="10.8" fill="#334155">✓ 有用、诚实、无害，日常主力</text>
+  <text x="522" y="375" font-size="10.8" fill="#881337">✗ 属于“脱口而出”的快思考，遇</text>
+  <text x="522" y="392" font-size="10.8" fill="#881337">  到高难数学题或复杂代码排障</text>
+  <text x="522" y="409" font-size="10.8" fill="#881337">  不会打草稿回溯检查，易算错。</text>
+
+  <line x1="722" y1="258" x2="736" y2="258" stroke="#334155" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+  <!-- 阶段 4 -->
+  <rect x="739" y="76" width="219" height="368" rx="10" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.8"/>
+  <rect x="739" y="76" width="219" height="42" rx="10" fill="#BE123C"/>
+  <text x="848" y="96" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">④ 慢思考推理强化</text>
+  <text x="848" y="112" text-anchor="middle" font-size="10.5" fill="#FFE4E6">产出：推理模型（如 DeepSeek-R1）</text>
+
+  <text x="751" y="140" font-size="11.5" font-weight="bold" fill="#BE123C">【喂什么学】</text>
+  <text x="751" y="159" font-size="11" fill="#334155">有客观标准答案的数学、代码题，</text>
+  <text x="751" y="176" font-size="11" fill="#334155">让模型自己打草稿试错拿奖励。</text>
+
+  <text x="751" y="204" font-size="11.5" font-weight="bold" fill="#BE123C">【面对复杂问题的真实反应】</text>
+  <rect x="751" y="213" width="195" height="86" rx="6" fill="#FFF1F2" stroke="#FECDD3"/>
+  <text x="761" y="233" font-size="10.8" fill="#881337">[思考草稿] 先核对年龄与基础</text>
+  <text x="761" y="251" font-size="10.8" fill="#881337">病，排除对乙酰氨基酚肝损禁</text>
+  <text x="761" y="269" font-size="10.8" fill="#1E293B">忌... [正式回答] 分情况建议...</text>
+  <text x="761" y="289" font-size="10.5" font-weight="bold" fill="#BE123C">→ 先深度推演自检，再输出答案</text>
+
+  <rect x="751" y="314" width="195" height="116" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="848" y="335" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#15803D">能力特点与使用权衡</text>
+  <text x="761" y="355" font-size="10.8" fill="#334155">✓ 复杂推理、数学编程大幅跃升</text>
+  <text x="761" y="375" font-size="10.8" fill="#166534">△ 思考草稿动辄上千字，等待时</text>
+  <text x="761" y="392" font-size="10.8" fill="#166534">  间长、花费高；简单闲聊分类</text>
+  <text x="761" y="409" font-size="10.8" fill="#166534">  仍优先用第 ③ 类快思考模型。</text>
+</svg>
