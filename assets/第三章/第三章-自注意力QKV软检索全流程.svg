@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 425" width="980" height="425" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect x="2" y="2" width="976" height="421" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">自注意力机制（Self-Attention）四步运转流程：词与词如何动态交换上下文？</text>
+  <text x="490" y="55" text-anchor="middle" font-size="12" fill="#475569">以句子“小猫 趴在 它 窝里”中第 3 个词“它”理解自己指代谁为例：拿着查询向量 Query 去匹配前文所有词的标签 Key，按权重汇总语义 Value</text>
+
+  <!-- 步骤 1：拆出 Q K V -->
+  <rect x="24" y="76" width="214" height="270" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="24" y="76" width="214" height="36" rx="10" fill="#2563EB"/>
+  <text x="131" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">① 生成三种角色向量</text>
+
+  <text x="131" y="132" text-anchor="middle" font-size="11.2" fill="#334155">每个输入词向量 x 分别乘 3 个矩阵：</text>
+
+  <rect x="38" y="144" width="186" height="52" rx="6" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="131" y="164" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">查询 Query (q₃ = x₃·W_Q)</text>
+  <text x="131" y="184" text-anchor="middle" font-size="10.8" fill="#334155">“它”发问：前文谁是动物主体？</text>
+
+  <rect x="38" y="206" width="186" height="52" rx="6" fill="#F0FDFA" stroke="#2DD4BF"/>
+  <text x="131" y="226" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F766E">键标签 Key (k_i = x_i·W_K)</text>
+  <text x="131" y="246" text-anchor="middle" font-size="10.8" fill="#334155">各词亮出身份牌供 Query 比对</text>
+
+  <rect x="38" y="268" width="186" height="56" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+  <text x="131" y="288" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45309">值内容 Value (v_i = x_i·W_V)</text>
+  <text x="131" y="308" text-anchor="middle" font-size="10.8" fill="#334155">各词携带的实际语义干货包</text>
+
+  <line x1="238" y1="210" x2="254" y2="210" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="260,210 252,206 252,214" fill="#334155"/>
+
+  <!-- 步骤 2：点积缩放 + 因果掩码 -->
+  <rect x="262" y="76" width="224" height="270" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="262" y="76" width="224" height="36" rx="10" fill="#0F766E"/>
+  <text x="374" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">② 点积算匹配分 + 因果掩码</text>
+
+  <text x="374" y="132" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#0F766E">分数 = (q₃ · k_i) ÷ √d_k</text>
+
+  <rect x="278" y="146" width="192" height="34" rx="5" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="374" y="168" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">匹配“小猫” k₁ → 得分 +2.1</text>
+
+  <rect x="278" y="188" width="192" height="34" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="374" y="210" text-anchor="middle" font-size="11.5" fill="#334155">匹配“趴在” k₂ → 得分 +0.2</text>
+
+  <rect x="278" y="230" width="192" height="34" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="374" y="252" text-anchor="middle" font-size="11.5" fill="#334155">匹配自己“它” k₃ → 得分 +0.6</text>
+
+  <rect x="278" y="272" width="192" height="56" rx="5" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="374" y="293" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#BE123C">右边未来词“窝里” k₄ → 填 -∞</text>
+  <text x="374" y="313" text-anchor="middle" font-size="10.5" fill="#881337">因果掩码：严禁偷看还没生成的词！</text>
+
+  <line x1="486" y1="210" x2="502" y2="210" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="508,210 500,206 500,214" fill="#334155"/>
+
+  <!-- 步骤 3：Softmax 归一化成注意力权重 -->
+  <rect x="510" y="76" width="212" height="270" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="510" y="76" width="212" height="36" rx="10" fill="#B45309"/>
+  <text x="616" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">③ Softmax 转为注意力权重</text>
+
+  <text x="616" y="132" text-anchor="middle" font-size="11.2" fill="#475569">把分数转为总和 100% 的关注比例：</text>
+
+  <rect x="526" y="148" width="180" height="36" rx="5" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="616" y="171" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803D">小猫 权重 α₃,₁ = 74%</text>
+
+  <rect x="526" y="192" width="180" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="616" y="213" text-anchor="middle" font-size="11.5" fill="#334155">趴在 权重 α₃,₂ = 10%</text>
+
+  <rect x="526" y="232" width="180" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="616" y="253" text-anchor="middle" font-size="11.5" fill="#334155">它   权重 α₃,₃ = 16%</text>
+
+  <rect x="526" y="272" width="180" height="52" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="616" y="294" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#64748B">窝里 e^(-∞) = 0%</text>
+  <text x="616" y="313" text-anchor="middle" font-size="10.5" fill="#64748B">（注意：填 -∞ 过指数才得 0！）</text>
+
+  <line x1="722" y1="210" x2="738" y2="210" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="744,210 736,206 736,214" fill="#334155"/>
+
+  <!-- 步骤 4：对 Value 加权求和 -->
+  <rect x="746" y="76" width="210" height="270" rx="10" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.8"/>
+  <rect x="746" y="76" width="210" height="36" rx="10" fill="#15803D"/>
+  <text x="851" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">④ 按权重汇总 Value 语义</text>
+
+  <rect x="760" y="132" width="182" height="106" rx="8" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text x="851" y="156" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">更新后的“它”特征 o₃ =</text>
+  <text x="851" y="180" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#15803D">0.74 × v₁ (小猫)</text>
+  <text x="851" y="201" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#334155">+ 0.10 × v₂ (趴在)</text>
+  <text x="851" y="222" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#334155">+ 0.16 × v₃ (它)</text>
+
+  <rect x="760" y="252" width="182" height="76" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="851" y="274" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#1E3A8A">动态上下文融合达成！</text>
+  <text x="851" y="294" text-anchor="middle" font-size="10.8" fill="#334155">经过这一层，“它”的向量里已</text>
+  <text x="851" y="312" text-anchor="middle" font-size="10.8" fill="#334155">吸收了 74%“小猫”的语义特征</text>
+
+  <!-- 底部公式总结条 -->
+  <rect x="24" y="360" width="932" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="490" y="388" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0F172A">矩阵并行总公式：Attention(Q, K, V) = Softmax( Q · Kᵀ / √d_k + Mask ) · V   （多头注意力即切分成 H 组小头并行执行后再拼接）</text>
+</svg>

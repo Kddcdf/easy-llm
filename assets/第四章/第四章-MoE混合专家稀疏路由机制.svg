@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect x="2" y="2" width="976" height="386" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">混合专家架构（MoE）核心原理：为什么 6710 亿总参数每次只需算 370 亿？</text>
+  <text x="490" y="55" text-anchor="middle" font-size="12" fill="#475569">把原本一整块臃肿的前馈网络（FFN）拆成“1 个必经共享专家 + 上百个专科路由专家”，每个词经过时只按需唤醒最对口的少数几个专家</text>
+
+  <!-- 左侧：传统稠密模型 Dense FFN -->
+  <rect x="26" y="78" width="276" height="236" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="26" y="78" width="276" height="36" rx="10" fill="#475569"/>
+  <text x="164" y="101" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">传统稠密模型（Dense）</text>
+
+  <rect x="56" y="132" width="216" height="96" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="164" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#9F1239">单个巨型前馈网络 FFN</text>
+  <text x="164" y="185" text-anchor="middle" font-size="11.2" fill="#881337">（100% 参数每次全员强制参与运算）</text>
+  <text x="164" y="207" text-anchor="middle" font-size="10.8" fill="#334155">不管问“1+1”还是写代码都全算一遍</text>
+
+  <text x="164" y="256" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#BE123C">两难死结：</text>
+  <text x="164" y="276" text-anchor="middle" font-size="10.8" fill="#334155">想装更多知识就得把参数做大，</text>
+  <text x="164" y="294" text-anchor="middle" font-size="10.8" fill="#334155">但参数一翻倍，每个字推理耗时也翻倍！</text>
+
+  <!-- 右侧：现代细粒度 MoE 架构 -->
+  <rect x="326" y="78" width="628" height="236" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="326" y="78" width="628" height="36" rx="10" fill="#0F766E"/>
+  <text x="640" y="101" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">现代混合专家模型（MoE · 如 DeepSeek-V3 / Qwen3-MoE）</text>
+
+  <!-- 输入词 -->
+  <rect x="346" y="172" width="102" height="54" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="397" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">当前词 Token</text>
+  <text x="397" y="214" text-anchor="middle" font-size="10.5" fill="#475569">例如：“def”</text>
+
+  <line x1="448" y1="199" x2="474" y2="199" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="480,199 472,195 472,203" fill="#334155"/>
+
+  <!-- 门控路由器 -->
+  <rect x="482" y="162" width="108" height="74" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+  <text x="536" y="189" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45309">门控路由器</text>
+  <text x="536" y="207" text-anchor="middle" font-size="10.5" fill="#92400E">给各专家打匹配分</text>
+  <text x="536" y="224" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#B45309">只挑最高 Top-K</text>
+
+  <!-- 专家列表 -->
+  <!-- 共享专家（常亮） -->
+  <line x1="590" y1="176" x2="630" y2="146" stroke="#15803D" stroke-width="2"/>
+  <polygon points="636,143 627,143 631,150" fill="#15803D"/>
+  <rect x="638" y="126" width="194" height="34" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="735" y="148" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803D">★ 共享专家（通用语法必过）</text>
+
+  <!-- 专家 1（休眠） -->
+  <line x1="590" y1="190" x2="634" y2="180" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <rect x="638" y="166" width="194" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="735" y="185" text-anchor="middle" font-size="10.8" fill="#94A3B8">专家 1：医疗健康（休眠 0 算力）</text>
+
+  <!-- 专家 2（激活！） -->
+  <line x1="590" y1="202" x2="630" y2="216" stroke="#2563EB" stroke-width="2.2"/>
+  <polygon points="636,218 627,220 630,212" fill="#2563EB"/>
+  <rect x="638" y="202" width="194" height="32" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="735" y="222" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1E3A8A">✓ 专家 2：Python 代码 (权重 0.65)</text>
+
+  <!-- 专家 3（激活！） -->
+  <line x1="590" y1="214" x2="630" y2="252" stroke="#2563EB" stroke-width="2.2"/>
+  <polygon points="636,256 627,254 632,248" fill="#2563EB"/>
+  <rect x="638" y="240" width="194" height="32" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="735" y="260" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1E3A8A">✓ 专家 3：逻辑算法 (权重 0.35)</text>
+
+  <!-- 专家 N（休眠） -->
+  <rect x="638" y="278" width="194" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="735" y="296" text-anchor="middle" font-size="10.8" fill="#94A3B8">… 其余上百个专科专家休眠 …</text>
+
+  <!-- 汇总加权求和 -->
+  <line x1="832" y1="143" x2="862" y2="188" stroke="#15803D" stroke-width="1.8"/>
+  <line x1="832" y1="218" x2="862" y2="202" stroke="#2563EB" stroke-width="1.8"/>
+  <line x1="832" y1="256" x2="862" y2="210" stroke="#2563EB" stroke-width="1.8"/>
+
+  <rect x="864" y="172" width="76" height="58" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+  <text x="902" y="197" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#15803D">加权汇总</text>
+  <text x="902" y="216" text-anchor="middle" font-size="10" fill="#334155">输出特征</text>
+
+  <!-- 底部注意要点 -->
+  <rect x="26" y="328" width="928" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="490" y="355" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0F172A">面试避坑提醒：MoE 省的是“计算量（速度极快）”，不省“静态显存”！因为你不知道下一个词会抽中哪位专家，6710 亿全部专家权重仍需提前加载进显存。</text>
+</svg>

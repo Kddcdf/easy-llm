@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect x="2" y="2" width="976" height="416" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">大模型线上推理两阶段物理机制：预填充（Prefill） vs 逐字解码（Decode）与 KV Cache</text>
+  <text x="490" y="55" text-anchor="middle" font-size="12" fill="#475569">因果掩码决定了历史词的 Key 和 Value 永远不变！用显存把它们存下来（KV Cache），就能彻底免除逐字生成时 99% 的历史重复计算</text>
+
+  <!-- 左半区：阶段一 Prefill -->
+  <rect x="24" y="76" width="446" height="254" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <rect x="24" y="76" width="446" height="38" rx="12" fill="#2563EB"/>
+  <text x="247" y="100" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">阶段一：预填充 Prefill（决定首字等待延迟 TTFT）</text>
+
+  <rect x="42" y="130" width="182" height="92" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="133" y="152" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#1E3A8A">用户输入整段提示词</text>
+  <text x="133" y="174" text-anchor="middle" font-size="11" fill="#334155">如 4000 个已知 Token</text>
+  <text x="133" y="194" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1D4ED8">打包成 [4000 × d] 大矩阵</text>
+  <text x="133" y="212" text-anchor="middle" font-size="10.5" fill="#475569">一次性并行乘各层权重矩阵</text>
+
+  <line x1="224" y1="176" x2="254" y2="176" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="260,176 252,172 252,180" fill="#2563EB"/>
+
+  <rect x="262" y="130" width="190" height="92" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="357" y="152" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#1E3A8A">Prefill 完成两件事</text>
+  <text x="357" y="175" text-anchor="middle" font-size="11" fill="#334155">1. 吐出回答的第 1 个字 y₁</text>
+  <text x="357" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">2. 把全部 4000 词在各层的</text>
+  <text x="357" y="213" text-anchor="middle" font-size="11" font-weight="bold" fill="#0F766E">   K、V 向量存入显存缓存池</text>
+
+  <rect x="42" y="238" width="410" height="76" rx="8" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="247" y="260" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">硬件瓶颈：计算能力受限（大矩阵乘大矩阵，显卡计算核打满）</text>
+  <text x="247" y="281" text-anchor="middle" font-size="11" fill="#1E40AF">• 输入提示词或 RAG 文档越长，首字跳出来之前的转圈等待就越久</text>
+  <text x="247" y="300" text-anchor="middle" font-size="11" fill="#1E40AF">• 提速方向：精简输入长度、复用公共前缀缓存（第 09 章详解）</text>
+
+  <!-- 中间缓存传递箭头 -->
+  <line x1="470" y1="176" x2="504" y2="176" stroke="#0F766E" stroke-width="2.2"/>
+  <polygon points="510,176 502,171 502,181" fill="#0F766E"/>
+
+  <!-- 右半区：阶段二 Decode -->
+  <rect x="512" y="76" width="444" height="254" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="512" y="76" width="444" height="38" rx="12" fill="#D97706"/>
+  <text x="734" y="100" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">阶段二：逐字解码 Decode（决定每秒吐字速度 TPS）</text>
+
+  <rect x="530" y="130" width="180" height="92" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="620" y="152" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#B45309">每步仅输入刚吐的 1 个词</text>
+  <text x="620" y="174" text-anchor="middle" font-size="11" fill="#334155">单条向量 [1 × d] 串行推进</text>
+  <text x="620" y="194" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#B45309">仅算这 1 个新词的 q, k, v</text>
+  <text x="620" y="212" text-anchor="middle" font-size="10.5" fill="#475569">退化为单向量乘大权重矩阵</text>
+
+  <line x1="710" y1="176" x2="740" y2="176" stroke="#D97706" stroke-width="2"/>
+  <polygon points="746,176 738,172 738,180" fill="#D97706"/>
+
+  <rect x="748" y="130" width="190" height="92" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <text x="843" y="152" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#0F766E">显存 KV Cache 缓存池</text>
+  <text x="843" y="174" text-anchor="middle" font-size="10.8" fill="#334155">把新 k, v 追加进缓存末尾</text>
+  <text x="843" y="194" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#0F766E">拿新 q 与全部缓存 K,V 匹配</text>
+  <text x="843" y="212" text-anchor="middle" font-size="10.5" fill="#64748B">吐出下一词，循环直至结束符</text>
+
+  <rect x="530" y="238" width="408" height="76" rx="8" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="734" y="260" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45309">硬件瓶颈：显存读取带宽受限（计算核大量空闲等搬运数据）</text>
+  <text x="734" y="281" text-anchor="middle" font-size="11" fill="#92400E">• 每吐出区区 1 个字，都要把几十 GB 模型权重和历史缓存从显存搬一遍</text>
+  <text x="734" y="300" text-anchor="middle" font-size="11" fill="#92400E">• 提速方向：GQA/MLA 砍缓存体积、权重量化压缩搬运字节、连续批处理</text>
+
+  <!-- 底部公式框 -->
+  <rect x="24" y="346" width="932" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="490" y="369" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0F172A">大厂一面必背 · KV Cache 显存计算公式：显存大小 = 2 (K和V两份) × 批大小 B × 层数 × KV头数 × 单头维度 × 序列长度 × 单数字节数</text>
+  <text x="490" y="389" text-anchor="middle" font-size="11.2" fill="#475569">半精度（BF16/FP16）下每个数占 2 字节；可以看到显存随“序列长度 × 并发批大小 B”线性暴涨，长文本高并发下极易撑爆显卡！</text>
+</svg>

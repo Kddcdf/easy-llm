@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 395" width="980" height="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect x="2" y="2" width="976" height="391" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">应用算法岗“双底座”分工全景：双向编码器（BERT 家族） vs 单向解码器（GPT 家族）</text>
+  <text x="490" y="55" text-anchor="middle" font-size="12" fill="#475569">为什么聊天生成清一色用单向解码器，而工业级 RAG 里的向量检索（Embedding）和重排（Reranker）依然大量采用双向编码器？</text>
+
+  <!-- 左半边：双向编码器 -->
+  <rect x="26" y="76" width="448" height="248" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.6"/>
+  <rect x="26" y="76" width="448" height="38" rx="12" fill="#0F766E"/>
+  <text x="250" y="100" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">双向编码器（Encoder-only · 代表 BERT / BGE）</text>
+
+  <text x="250" y="136" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0F766E">无因果掩码：每个词可同时看清左边和右边的全部上下文</text>
+
+  <!-- 双向互看示意框 -->
+  <rect x="52" y="150" width="96" height="40" rx="6" fill="#F0FDFA" stroke="#2DD4BF"/>
+  <text x="100" y="175" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0F766E">“苹果”</text>
+
+  <line x1="152" y1="164" x2="196" y2="164" stroke="#0F766E" stroke-width="1.8"/>
+  <polygon points="202,164 194,160 194,168" fill="#0F766E"/>
+  <line x1="202" y1="176" x2="158" y2="176" stroke="#0F766E" stroke-width="1.8"/>
+  <polygon points="152,176 160,172 160,180" fill="#0F766E"/>
+
+  <rect x="204" y="150" width="96" height="40" rx="6" fill="#F0FDFA" stroke="#2DD4BF"/>
+  <text x="252" y="175" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0F766E">“发布”</text>
+
+  <line x1="304" y1="164" x2="346" y2="164" stroke="#0F766E" stroke-width="1.8"/>
+  <polygon points="352,164 344,160 344,168" fill="#0F766E"/>
+  <line x1="352" y1="176" x2="310" y2="176" stroke="#0F766E" stroke-width="1.8"/>
+  <polygon points="304,176 312,172 312,180" fill="#0F766E"/>
+
+  <rect x="354" y="150" width="96" height="40" rx="6" fill="#F0FDFA" stroke="#2DD4BF"/>
+  <text x="402" y="175" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0F766E">“新手机”</text>
+
+  <rect x="46" y="206" width="408" height="104" rx="8" fill="#F0FDFA"/>
+  <text x="60" y="229" font-size="11.2" font-weight="bold" fill="#115E59">• 核心优势：第 1 个词“苹果”一眼就能看到末尾的“新手机”，</text>
+  <text x="60" y="248" font-size="11.2" fill="#334155">  提炼整句话全局语义的浓缩精度极高，参数小（几亿）速度快。</text>
+  <text x="60" y="271" font-size="11.2" font-weight="bold" fill="#0F766E">• 工业主战场：RAG 向量检索（Embedding）、相关性重排（Reranker）、</text>
+  <text x="60" y="290" font-size="11.2" fill="#334155">  高并发敏感词过滤与快速意图分类（不适合逐字流式生成长文）。</text>
+
+  <!-- 右半边：单向解码器 -->
+  <rect x="506" y="76" width="448" height="248" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.6"/>
+  <rect x="506" y="76" width="448" height="38" rx="12" fill="#2563EB"/>
+  <text x="730" y="100" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">单向解码器（Decoder-only · 代表 GPT / Qwen / Llama）</text>
+
+  <text x="730" y="136" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">带下三角因果掩码：每个词严格只能向左看历史，严禁看右边</text>
+
+  <!-- 单向看历史示意框 -->
+  <rect x="532" y="150" width="96" height="40" rx="6" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="580" y="175" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E3A8A">“苹果”</text>
+
+  <line x1="682" y1="170" x2="634" y2="170" stroke="#2563EB" stroke-width="1.8"/>
+  <polygon points="628,170 636,166 636,174" fill="#2563EB"/>
+
+  <rect x="684" y="150" width="96" height="40" rx="6" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="732" y="175" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E3A8A">“发布”</text>
+
+  <line x1="832" y1="170" x2="786" y2="170" stroke="#2563EB" stroke-width="1.8"/>
+  <polygon points="780,170 788,166 788,174" fill="#2563EB"/>
+
+  <rect x="834" y="150" width="96" height="40" rx="6" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="882" y="175" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E3A8A">“新手机”</text>
+
+  <rect x="526" y="206" width="408" height="104" rx="8" fill="#EFF6FF"/>
+  <text x="540" y="229" font-size="11.2" font-weight="bold" fill="#1E3A8A">• 核心优势：下三角注意力矩阵满秩表达力强；训练每个词都在做</text>
+  <text x="540" y="248" font-size="11.2" fill="#334155">  预测零算力浪费；历史词不随新词改变，天然支持缓存加速吐字。</text>
+  <text x="540" y="271" font-size="11.2" font-weight="bold" fill="#1D4ED8">• 工业主战场：一切对话问答、长文写作、代码生成、RAG 阅读总结</text>
+  <text x="540" y="290" font-size="11.2" fill="#334155">  以及智能体（Agent）任务拆解与工具调用规划大脑。</text>
+
+  <!-- 底部串联总结 -->
+  <rect x="26" y="338" width="928" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="490" y="364" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F172A">线上真实 RAG 系统黄金链路：先用“双向编码器（如 BGE-M3 + BGE-Reranker）”精准搜出并重排资料，再喂给“单向解码器（如 Qwen / DeepSeek）”生成回答</text>
+</svg>

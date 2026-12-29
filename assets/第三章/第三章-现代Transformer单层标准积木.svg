@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect x="2" y="2" width="976" height="386" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F172A">现代大模型（Llama / Qwen / DeepSeek）单层标准积木组装图</text>
+  <text x="490" y="55" text-anchor="middle" font-size="12" fill="#475569">几十层大模型就是把下面这块标准积木原样堆叠 32~80 次：上方绿线是畅通无阻的“残差梯度高速公路”，下方支路完成横向通信与纵向加工</text>
+
+  <!-- 主干残差流输入 -->
+  <rect x="22" y="132" width="110" height="58" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="77" y="158" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E3A8A">本层输入 x</text>
+  <text x="77" y="177" text-anchor="middle" font-size="10.5" fill="#475569">[句长 × 维度 d]</text>
+
+  <!-- 残差主干第一段直通线（上方绿色高速公路） -->
+  <path d="M 132 146 L 160 146 L 160 94 L 444 94 L 444 137" fill="none" stroke="#15803D" stroke-width="2.4"/>
+  <polygon points="444,144 439,135 449,135" fill="#15803D"/>
+  <rect x="210" y="76" width="190" height="22" rx="4" fill="#DCFCE7"/>
+  <text x="305" y="91" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803D">残差捷径 ①：输入 x 原样直通</text>
+
+  <!-- 支路 1：Pre-RMSNorm -> 多头因果自注意力 -->
+  <path d="M 160 164 L 160 232 L 182 232" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="188,232 180,228 180,236" fill="#2563EB"/>
+
+  <rect x="190" y="204" width="96" height="56" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="238" y="228" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F766E">RMSNorm</text>
+  <text x="238" y="247" text-anchor="middle" font-size="10.2" fill="#475569">前置均方根归一</text>
+
+  <line x1="286" y1="232" x2="304" y2="232" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="310,232 302,228 302,236" fill="#2563EB"/>
+
+  <rect x="312" y="200" width="114" height="64" rx="8" fill="#2563EB"/>
+  <text x="369" y="227" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">多头自注意力</text>
+  <text x="369" y="247" text-anchor="middle" font-size="10.2" fill="#DBEAFE">词与词横向通信</text>
+
+  <path d="M 426 232 L 444 232 L 444 185" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <polygon points="444,179 439,187 449,187" fill="#2563EB"/>
+
+  <!-- 第一个残差加法圆圈 -->
+  <circle cx="444" cy="161" r="17" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="444" y="167" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803D">+</text>
+
+  <!-- 中间状态 h -->
+  <line x1="461" y1="161" x2="500" y2="161" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- 残差主干第二段直通线 -->
+  <path d="M 500 161 L 500 94 L 796 94 L 796 137" fill="none" stroke="#15803D" stroke-width="2.4"/>
+  <polygon points="796,144 791,135 801,135" fill="#15803D"/>
+  <rect x="556" y="76" width="190" height="22" rx="4" fill="#DCFCE7"/>
+  <text x="651" y="91" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803D">残差捷径 ②：中间态 h 原样直通</text>
+
+  <!-- 支路 2：Pre-RMSNorm -> SwiGLU 前馈网络 -->
+  <path d="M 500 161 L 500 232 L 524 232" fill="none" stroke="#D97706" stroke-width="2"/>
+  <polygon points="530,232 522,228 522,236" fill="#D97706"/>
+
+  <rect x="532" y="204" width="96" height="56" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="580" y="228" text-anchor="middle" font-size="12" font-weight="bold" fill="#0F766E">RMSNorm</text>
+  <text x="580" y="247" text-anchor="middle" font-size="10.2" fill="#475569">前置均方根归一</text>
+
+  <line x1="628" y1="232" x2="646" y2="232" stroke="#D97706" stroke-width="2"/>
+  <polygon points="652,232 644,228 644,236" fill="#D97706"/>
+
+  <rect x="654" y="200" width="122" height="64" rx="8" fill="#B45309"/>
+  <text x="715" y="227" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">SwiGLU 前馈网</text>
+  <text x="715" y="247" text-anchor="middle" font-size="10.2" fill="#FEF3C7">逐词纵向深度加工</text>
+
+  <path d="M 776 232 L 796 232 L 796 185" fill="none" stroke="#D97706" stroke-width="2"/>
+  <polygon points="796,179 791,187 801,187" fill="#D97706"/>
+
+  <!-- 第二个残差加法圆圈 -->
+  <circle cx="796" cy="161" r="17" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="796" y="167" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803D">+</text>
+
+  <!-- 本层输出 -->
+  <line x1="813" y1="161" x2="840" y2="161" stroke="#1E293B" stroke-width="2"/>
+  <polygon points="846,161 838,157 838,165" fill="#1E293B"/>
+
+  <rect x="848" y="132" width="110" height="58" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+  <text x="903" y="158" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#15803D">送往下一层</text>
+  <text x="903" y="177" text-anchor="middle" font-size="10.5" fill="#475569">形状仍为 [句长×d]</text>
+
+  <!-- 底部三大升级点对照框 -->
+  <rect x="22" y="290" width="936" height="80" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="490" y="314" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#0F172A">面试高频考点 · 现代大模型相比 2017 初代 Transformer 的三处核心组件升级：</text>
+  <text x="490" y="337" text-anchor="middle" font-size="11.3" fill="#334155">① 归一化位置改用 Pre-Norm（放支路入口，主干残差无阻拦，百层训练不崩）   ② LayerNorm 升级为 RMSNorm（省去减均值计算，提速且效果相当）</text>
+  <text x="490" y="357" text-anchor="middle" font-size="11.3" fill="#334155">③ 前馈网普通 ReLU 升级为带门控支路的 SwiGLU（由 2 个矩阵增至 3 个矩阵，故中间隐藏层维度由 4d 缩至 8/3 d 以保持总参数量不变）</text>
+</svg>
